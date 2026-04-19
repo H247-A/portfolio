@@ -4,20 +4,24 @@ import { motion } from "framer-motion";
 
 const INTERESTS = [
   {
-    title: "Retrieval-Augmented Generation",
-    body: "Hybrid retrieval, cross-encoder reranking, hierarchical indexing, and evaluation methodology. Most LLM tutorials stop at 'embed the chunks' — the interesting problems start afterward.",
+    tag: "LLM INFRASTRUCTURE",
+    title: "Production RAG & retrieval systems",
+    body: "Hybrid retrieval, cross-encoder reranking, hierarchical indexing. The interesting problems start after 'embed the chunks' — evaluation, drift, retrieval quality at scale.",
   },
   {
-    title: "Streaming Anomaly Detection",
-    body: "Online learning on feature-windowed log streams. Isolation Forests, statistical detectors, drift handling. Clean alerts beat fancy models.",
+    tag: "AGENTIC AI",
+    title: "LLM agents and tool use",
+    body: "Multi-step planning, tool invocation, structured output. Building agents that actually complete tasks reliably — not just demo agents that work once.",
   },
   {
-    title: "LLM Fine-tuning in Low-Resource Settings",
-    body: "LoRA and QLoRA adapters. Pragmatic evaluation. Getting domain-specialized models out of a single-GPU budget — matters for labs and startups more than for FAANG.",
+    tag: "ML SYSTEMS",
+    title: "Streaming ML and anomaly detection",
+    body: "Online learning, feature-windowed pipelines, Isolation Forests. Real-time model serving that catches problems before humans do.",
   },
   {
-    title: "ML Systems & Observability",
-    body: "Production traces, feature-store correctness, evaluation pipelines that actually run in CI. The unsexy scaffolding that decides whether an ML system survives contact with users.",
+    tag: "MLOPS",
+    title: "Evaluation and observability",
+    body: "RAGAS, custom harnesses, Prometheus metrics, MLflow tracking. Shipping ML without evaluation pipelines is shipping blind.",
   },
 ];
 
@@ -26,17 +30,17 @@ export default function Research() {
     <section id="research" className="border-b border-rule bg-[#101013]">
       <div className="px-6 md:px-12 py-20 md:py-32 max-w-7xl mx-auto">
         <div className="font-mono text-xs text-muted mb-6 tracking-widest">
-          ─── §04 / RESEARCH INTERESTS
+          ─── §04 / WHAT I'M BUILDING TOWARD
         </div>
         <h2 className="font-serif text-5xl md:text-6xl leading-none mb-4">
-          What I <span className="italic">keep reading about</span>.
+          Areas I go <span className="italic">deep</span> on.
         </h2>
-        <p className="text-muted max-w-2xl mb-16">
-          Four threads I chase across papers, conference talks, and late-night repo
-          rabbit holes. If your lab or team works on any of these, let's talk.
+        <p className="text-muted max-w-2xl mb-16 text-lg">
+          The problems I follow closely, read papers about, and build toward.
+          If your team works here, let's talk.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-x-12 gap-y-14">
+        <div className="grid md:grid-cols-2 gap-6">
           {INTERESTS.map((it, i) => (
             <motion.div
               key={it.title}
@@ -44,10 +48,10 @@ export default function Research() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="relative"
+              className="border border-rule rounded-sm p-8 hover:border-accent transition-colors duration-300 group"
             >
               <div className="font-mono text-xs text-accent tracking-widest mb-3">
-                0{i + 1}
+                {it.tag}
               </div>
               <h3 className="font-serif text-2xl md:text-3xl mb-3 leading-tight">
                 {it.title}
